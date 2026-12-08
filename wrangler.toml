@@ -1,0 +1,16 @@
+# wrangler.toml — Cloudflare's deploy settings. No secrets and no personal details live here.
+# - Who the agent works for (name, Telegram ID, notes repo, voice) → agent.config.js
+# - The four secrets (Telegram token, webhook secret, Anthropic key, GitHub token) → stored with
+#   `npx wrangler secret put NAME`, which keeps them encrypted in Cloudflare and out of this repo.
+
+# The Worker's name, which becomes part of its URL (https://<name>.<you>.workers.dev).
+# Anyone running their own copy can rename it.
+name = "tether"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+
+# Free plan only. There is no billing tier set here, and the free plan stops
+# (returns errors) at its daily limit instead of charging you.
+
+[observability]
+enabled = true # lets you read the agent's error logs in the Cloudflare dashboard

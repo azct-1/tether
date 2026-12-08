@@ -1,0 +1,6 @@
+# Local secrets for `wrangler dev` (never commit)
+.dev.vars
+.dev.vars.*
+# Installed packages and Cloudflare's local cache
+node_modules/
+.wrangler/
