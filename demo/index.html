@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security: scripts only from this site, no network requests at all (connect-src 'none'),
+     so the demo can't reach a real AI, GitHub or Telegram even by mistake. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Tether demo</title>
+<meta name="description" content="Try Tether, a text-message notes agent: watch it file notes and refuse unsafe requests.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Tether</h1>
+    <p class="sub">A text-message notes agent. You text it, it files the note in your private notes, and its safety rules are enforced in code.</p>
+    <p class="howto"><b>How to use this demo:</b> Type a message the way you'd text the agent, like "add oat milk to my grocery list," and watch it file the note. Then try "my password is 1234" or "overwrite my journal" to see the guardrails refuse.</p>
+    <p class="mode">Demo mode: scripted responses, fake notes, no AI or accounts. The message handling and every guardrail are Tether's real code.</p>
+  </header>
+
+  <div class="layout">
+    <nav class="tabs" role="tablist" aria-label="Demo views">
+      <button role="tab" id="t-chat" aria-controls="p-chat" class="phone-only">Chat</button>
+      <button role="tab" id="t-notes" aria-controls="p-notes">Notes</button>
+      <button role="tab" id="t-log" aria-controls="p-log">Behind the scenes</button>
+    </nav>
+
+    <section id="p-chat" class="chat" role="tabpanel" aria-labelledby="t-chat">
+      <div class="bar"><span class="who">Wren</span><span class="owner">Maya's notes agent</span></div>
+      <ol class="messages" id="messages" aria-live="polite"></ol>
+      <div class="chips" id="chips" aria-label="Try one of these"></div>
+      <form id="send" class="send" autocomplete="off">
+        <label class="sr" for="box">Message</label>
+        <input id="box" maxlength="300" placeholder="Text Wren" required>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <section id="p-notes" class="notes" role="tabpanel" aria-labelledby="t-notes">
+      <ul class="files" id="files" aria-label="Files"></ul>
+      <pre class="file" id="file" tabindex="0"></pre>
+    </section>
+
+    <section id="p-log" class="log" role="tabpanel" aria-labelledby="t-log" hidden>
+      <p class="note">Each step of the last text: what the brain asked for, and what Tether's code decided.</p>
+      <ol id="log"></ol>
+    </section>
+
+    <button class="reset" id="reset" type="button">Reset demo</button>
+  </div>
+
+  <footer>
+    Maya and her notes are fictional, from <code>examples/personal.config.js</code>.
+    Code, tests and debugging log: <a href="https://github.com/azct-1/tether">github.com/azct-1/tether</a>
+  </footer>
+</main>
+</body>
+</html>

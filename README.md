@@ -10,6 +10,14 @@ A text-message notes agent anyone can make their own. Text it from your phone an
 
 `examples/` has two fictional owners built from the exact same code: **Wren**, a personal life-notes agent, and **Juniper**, the shop notebook for a coffee shop.
 
+## Try it
+
+**[Open the demo](https://azct-1.github.io/tether/demo/)** (free, nothing to install, no sign-in)
+
+**How to use it:** Type a message the way you'd text the agent, like "add oat milk to my grocery list," and watch it file the note. Then try "my password is 1234" or "overwrite my journal" to see the guardrails refuse.
+
+Demo mode: scripted responses, fake notes, no AI or accounts. The page runs Tether's **real** message handler and guardrails (`src/worker.js`, `src/safety.js`, `src/brain.js`, `src/github.js`) in the browser. Only the outside world is swapped out ([`demo/fake-world.js`](demo/fake-world.js)): a short script stands in for Claude, and Wren's notes live in memory. The "Behind the scenes" tab shows each step the brain asked for and what the code decided. The page's security policy blocks all network requests, so it can't reach a real service even by mistake.
+
 ```
 Phone (Telegram) ──► Telegram servers ──► Cloudflare Worker  /telegram
                                               │  worker.js  : front door (is this really Telegram? is it the owner?)
@@ -29,7 +37,7 @@ Phone (Telegram) ──► Telegram servers ──► Cloudflare Worker  /telegr
 - **Secrets never travel.** Texts containing keys, passwords, SSNs or card numbers are refused *before* they reach Claude or GitHub.
 - **Spending caps in code.** At most 6 model calls and 3 writes per text, and a config can only lower those numbers.
 - **Owner only, fails closed.** A signed Telegram header plus the owner's numeric ID. Until the ID is set, the agent ignores everyone.
-- **42 tests, no network, no keys.** Fake Telegram, Claude and GitHub, so the suite runs in under a second.
+- **52 tests, no network, no keys.** Fake Telegram, Claude and GitHub, so the suite runs in under a second. 10 of them check that the live demo does what its how-to text promises.
 - **Zero runtime dependencies.** The only package is Wrangler, the deploy tool.
 
 ## Debugging log
@@ -116,6 +124,8 @@ I attacked my own guardrails to see what slipped through. Three real problems tu
 | `scripts/` | `check-config` and the Telegram helpers (find my ID, make secret, set webhook) |
 | `test/tether.test.js` | 35 behavior tests with fake Telegram, Claude and GitHub |
 | `test/hardening.test.js` | 7 regression tests for the problems in the debugging log |
+| `test/demo.test.js` | 10 tests that run the demo's fake world through the real handler |
+| `demo/` | The "try it" page: `index.html`, `app.js`, the scripted brain and the fake world |
 | `docs/SETUP.md` | Step-by-step keys and deploy |
 | `docs/REVOKE-A-KEY.md` | What to do if a key leaks |
 | `wrangler.toml` | Cloudflare deploy settings (no secrets, nothing personal) |
