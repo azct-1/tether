@@ -1,6 +1,6 @@
 # Tether
 
-![tests](https://github.com/azct-1/tether/actions/workflows/tests.yml/badge.svg)
+[![tests](https://github.com/azct-1/tether/actions/workflows/tests.yml/badge.svg)](https://github.com/azct-1/tether/actions/workflows/tests.yml)
 ![runtime dependencies](https://img.shields.io/badge/runtime%20dependencies-0-2fd17a)
 ![runs on](https://img.shields.io/badge/runs%20on-Cloudflare%20Workers%20(free)-f38020)
 
@@ -77,7 +77,7 @@ I attacked my own guardrails to see what slipped through. Three real problems tu
 5. Claude replies with text (done) or "please run tool X." The Worker runs the tool **only if it passes the checks**: allowed path, Markdown only, no secrets, under the write cap. The result goes back to Claude, up to the call cap.
 6. The Worker texts back Claude's answer plus GitHub links to anything that changed.
 
-## What no settings file can change
+## Security: what no settings file can change
 
 - **Append and create only.** No delete or overwrite anywhere.
 - **No secrets** in texts or in anything the model tries to write. A settings file containing one refuses to load.
